@@ -1,3 +1,4 @@
+
 import React, { useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -7,15 +8,12 @@ import {
   Code2,
   Database,
   ExternalLink,
-  Github,
-  GraduationCap,
   Linkedin,
   Mail,
   Menu,
   X,
   ChevronDown,
   Trophy,
-  Users,
   Sparkles
 } from "lucide-react";
 import "./styles.css";
@@ -65,10 +63,6 @@ const skills = [
   ["MATLAB", "Data"],
 ];
 
-/* =========================
-   EXPERIENCE
-   ========================= */
-
 const experiences = [
   {
     date: "Aug 2025 — Dec 2025",
@@ -114,7 +108,6 @@ function App() {
 
   const go = (id) => {
     setOpen(false);
-
     document.getElementById(id)?.scrollIntoView({
       behavior: "smooth",
     });
@@ -123,10 +116,7 @@ function App() {
   return (
     <div className="site">
 
-      {/* =========================
-          NAVIGATION
-      ========================= */}
-
+      {/* NAVIGATION */}
       <header className="nav">
         <div className="nav-inner">
 
@@ -140,21 +130,10 @@ function App() {
           </button>
 
           <nav className={open ? "nav-links open" : "nav-links"}>
-            <button onClick={() => go("about")}>
-              About
-            </button>
-
-            <button onClick={() => go("projects")}>
-              Projects
-            </button>
-
-            <button onClick={() => go("experience")}>
-              Experience
-            </button>
-
-            <button onClick={() => go("skills")}>
-              Skills
-            </button>
+            <button onClick={() => go("about")}>About</button>
+            <button onClick={() => go("projects")}>Projects</button>
+            <button onClick={() => go("experience")}>Experience</button>
+            <button onClick={() => go("skills")}>Skills</button>
 
             <button
               onClick={() => go("contact")}
@@ -177,11 +156,7 @@ function App() {
 
       <main>
 
-       
-        {/* =========================
-            HERO
-        ========================= */}
-
+        {/* HERO */}
         <section id="home" className="hero">
           <div className="hero-grid">
 
@@ -205,7 +180,6 @@ function App() {
               </p>
 
               <div className="hero-actions">
-
                 <button
                   className="primary-btn"
                   onClick={() => go("projects")}
@@ -221,11 +195,9 @@ function App() {
                   More about me
                   <ChevronDown size={17} />
                 </button>
-
               </div>
 
               <div className="quick-stats">
-
                 <div>
                   <b>3.77</b>
                   <span>GPA / 4.00</span>
@@ -240,12 +212,11 @@ function App() {
                   <b>3+</b>
                   <span>Achievement Awards</span>
                 </div>
-
               </div>
 
             </div>
 
-            {/* HERO VISUAL - TANPA FOTO PROFIL */}
+            {/* HERO VISUAL */}
 
             <div className="hero-visual">
 
@@ -296,7 +267,6 @@ function App() {
                 </div>
 
                 <div className="board-skills">
-
                   <div>
                     <Database size={17} />
                     <span>Data Analytics</span>
@@ -311,7 +281,6 @@ function App() {
                     <Code2 size={17} />
                     <span>Development</span>
                   </div>
-
                 </div>
 
                 <div className="board-footer">
@@ -330,12 +299,7 @@ function App() {
           </div>
         </section>
 
-
-        
-        {/* =========================
-            ABOUT
-        ========================= */}
-
+        {/* ABOUT */}
         <section id="about" className="section about">
 
           <div className="section-label">
@@ -344,11 +308,11 @@ function App() {
 
           <div className="about-grid">
 
-            {/* LEFT: HEADING + PROFILE PHOTO */}
+            {/* PROFILE PHOTO + HEADING */}
 
             <div className="about-profile">
 
-              <h2>
+              <h2 className="about-heading">
                 Curious by nature,
                 <br />
                 <span>practical by approach.</span>
@@ -368,7 +332,7 @@ function App() {
 
             </div>
 
-            {/* RIGHT: DESCRIPTION */}
+            {/* ABOUT DESCRIPTION */}
 
             <div className="about-copy">
 
@@ -386,7 +350,6 @@ function App() {
               </p>
 
               <div className="about-links">
-
                 <a
                   href="https://www.linkedin.com/in/yohani-yuviena/"
                   target="_blank"
@@ -400,26 +363,18 @@ function App() {
                   Email
                   <ExternalLink size={15} />
                 </a>
-
               </div>
 
             </div>
 
           </div>
-
         </section>
 
-
-        {/* =========================
-            PROJECTS
-        ========================= */}
-
+        {/* PROJECTS */}
         <section id="projects" className="section projects">
 
           <div className="section-head">
-
             <div>
-
               <div className="section-label">
                 02 / SELECTED WORK
               </div>
@@ -428,65 +383,47 @@ function App() {
                 Projects that I’m
                 <span> building.</span>
               </h2>
-
             </div>
 
             <p>
               A few areas where I combine data, technology, and problem solving.
             </p>
-
           </div>
 
           <div className="project-list">
 
             {projects.map((project) => (
-
               <button
                 key={project.number}
                 className={`project-card ${project.accent}`}
                 onClick={() => setActiveProject(project)}
               >
-
                 <div className="project-number">
                   {project.number}
                 </div>
 
                 <div className="project-info">
-
                   <span>{project.type}</span>
-
                   <h3>{project.title}</h3>
-
                   <p>{project.description}</p>
 
                   <div className="tag-row">
-
                     {project.tags.map((tag) => (
-                      <span key={tag}>
-                        {tag}
-                      </span>
+                      <span key={tag}>{tag}</span>
                     ))}
-
                   </div>
-
                 </div>
 
                 <div className="project-arrow">
                   <ArrowUpRight />
                 </div>
-
               </button>
-
             ))}
 
           </div>
-
         </section>
 
-        {/* =========================
-            EXPERIENCE + DOCUMENTATION
-        ========================= */}
-
+        {/* EXPERIENCE */}
         <section id="experience" className="section experience">
 
           <div className="section-label">
@@ -506,64 +443,40 @@ function App() {
             <div className="timeline">
 
               {experiences.map((item) => (
-
                 <div
                   className="timeline-item"
                   key={item.title + item.company}
                 >
-
                   <div className="timeline-dot"></div>
 
                   <div className="timeline-date">
                     {item.date}
                   </div>
 
-                  <h3>
-                    {item.title}
-                  </h3>
-
-                  <b>
-                    {item.company}
-                  </b>
-
-                  <p>
-                    {item.text}
-                  </p>
-
-                  {/* DOCUMENTATION GALLERY */}
+                  <h3>{item.title}</h3>
+                  <b>{item.company}</b>
+                  <p>{item.text}</p>
 
                   {item.images && item.images.length > 0 && (
-
                     <div className="experience-gallery">
-
                       {item.images.map((image, index) => (
-
                         <img
                           key={image}
                           src={image}
                           alt={`${item.title} documentation ${index + 1}`}
                         />
-
                       ))}
-
                     </div>
-
                   )}
 
                 </div>
-
               ))}
 
             </div>
-
           </div>
-
         </section>
 
-        {/* =========================
-            SKILLS
-        ========================= */}
-
+        {/* SKILLS */}
         <section id="skills" className="section skills">
 
           <div className="section-label">
@@ -583,14 +496,9 @@ function App() {
             <div className="skill-cloud">
 
               {skills.map(([name, type], i) => (
-
-                <div
-                  className="skill-pill"
-                  key={name}
-                >
+                <div className="skill-pill" key={name}>
 
                   <span className="skill-icon">
-
                     {i % 3 === 0 ? (
                       <Database size={16} />
                     ) : i % 3 === 1 ? (
@@ -598,31 +506,19 @@ function App() {
                     ) : (
                       <Sparkles size={16} />
                     )}
-
                   </span>
 
-                  <span>
-                    {name}
-                  </span>
-
-                  <small>
-                    {type}
-                  </small>
+                  <span>{name}</span>
+                  <small>{type}</small>
 
                 </div>
-
               ))}
 
             </div>
-
           </div>
-
         </section>
 
-        {/* =========================
-            ACHIEVEMENTS
-        ========================= */}
-
+        {/* ACHIEVEMENTS */}
         <section className="section achievements">
 
           <div className="achievement-box">
@@ -632,45 +528,26 @@ function App() {
             </div>
 
             <div>
-
               <div className="section-label">
                 A LITTLE PROOF
               </div>
 
-              <h2>
-                Achievements & leadership
-              </h2>
+              <h2>Achievements & leadership</h2>
 
               <div className="achievement-list">
-
                 {achievements.map((achievement, i) => (
-
                   <div key={i}>
-
-                    <span>
-                      0{i + 1}
-                    </span>
-
-                    <p>
-                      {achievement}
-                    </p>
-
+                    <span>0{i + 1}</span>
+                    <p>{achievement}</p>
                   </div>
-
                 ))}
-
               </div>
-
             </div>
 
           </div>
-
         </section>
 
-        {/* =========================
-            CONTACT
-        ========================= */}
-
+        {/* CONTACT */}
         <section id="contact" className="contact">
 
           <div className="contact-inner">
@@ -699,7 +576,6 @@ function App() {
             </a>
 
             <div className="contact-socials">
-
               <a href="mailto:yuvienayohani22@gmail.com">
                 <Mail size={17} />
                 yuvienayohani22@gmail.com
@@ -713,47 +589,29 @@ function App() {
                 <Linkedin size={17} />
                 LinkedIn
               </a>
-
             </div>
 
           </div>
-
         </section>
 
       </main>
 
-      {/* =========================
-          FOOTER
-      ========================= */}
-
+      {/* FOOTER */}
       <footer>
-
-        <span>
-          © 2026 Yohani Yuviena Sianipar
-        </span>
-
-        <span>
-          Built with curiosity & code.
-        </span>
-
+        <span>© 2026 Yohani Yuviena Sianipar</span>
+        <span>Built with curiosity & code.</span>
       </footer>
 
-      {/* =========================
-          PROJECT MODAL
-      ========================= */}
-
+      {/* PROJECT MODAL */}
       {activeProject && (
-
         <div
           className="modal-backdrop"
           onClick={() => setActiveProject(null)}
         >
-
           <div
             className="modal"
             onClick={(e) => e.stopPropagation()}
           >
-
             <button
               className="modal-close"
               onClick={() => setActiveProject(null)}
@@ -761,37 +619,22 @@ function App() {
               <X />
             </button>
 
-            <span>
-              {activeProject.type}
-            </span>
-
-            <h2>
-              {activeProject.title}
-            </h2>
-
-            <p>
-              {activeProject.description}
-            </p>
+            <span>{activeProject.type}</span>
+            <h2>{activeProject.title}</h2>
+            <p>{activeProject.description}</p>
 
             <div className="tag-row">
-
               {activeProject.tags.map((tag) => (
-                <span key={tag}>
-                  {tag}
-                </span>
+                <span key={tag}>{tag}</span>
               ))}
-
             </div>
 
             <div className="modal-note">
               Project details can be connected here later — GitHub
               repository, demo, screenshots, or case study.
             </div>
-
           </div>
-
         </div>
-
       )}
 
     </div>
