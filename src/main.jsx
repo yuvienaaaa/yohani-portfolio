@@ -177,6 +177,7 @@ function App() {
 
       <main>
 
+       
         {/* =========================
             HERO
         ========================= */}
@@ -244,87 +245,78 @@ function App() {
 
             </div>
 
-           
-<div className="hero-visual">
-  <div className="data-board">
-    <div className="board-header">
-      <span>DATA ANALYTICS / 01</span>
-      <span>MY WORKSPACE</span>
-    </div>
+            {/* HERO VISUAL - TANPA FOTO PROFIL */}
 
-    <div className="board-title">
-      <span>EXPLORING DATA</span>
-      <h3>Turning numbers<br />into insights.</h3>
-    </div>
+            <div className="hero-visual">
 
-    <div className="board-chart">
-      <div className="chart-heading">
-        <BarChart3 size={18} />
-        <span>DATA OVERVIEW</span>
-      </div>
-      <div className="chart-bars">
-        {[42, 68, 52, 85, 62, 96, 73, 88].map((height, i) => (
-          <div
-            key={i}
-            className="chart-bar"
-            style={{ height: `${height}%` }}
-          />
-        ))}
-      </div>
-      <div className="chart-labels">
-        <span>JAN</span><span>FEB</span><span>MAR</span>
-        <span>APR</span><span>MAY</span><span>JUN</span>
-        <span>JUL</span><span>AUG</span>
-      </div>
-    </div>
+              <div className="data-board">
 
-    <div className="board-skills">
-      <div><Database size={17} /><span>Data Analytics</span></div>
-      <div><BrainCircuit size={17} /><span>Machine Learning</span></div>
-      <div><Code2 size={17} /><span>Development</span></div>
-    </div>
+                <div className="board-header">
+                  <span>DATA ANALYTICS / 01</span>
+                  <span>MY WORKSPACE</span>
+                </div>
 
-    <div className="board-footer">
-      <span>BASED IN INDONESIA</span>
-      <span>FOCUS: DATA SCIENCE</span>
-    </div>
-  </div>
+                <div className="board-title">
+                  <span>EXPLORING DATA</span>
+                  <h3>
+                    Turning numbers
+                    <br />
+                    into insights.
+                  </h3>
+                </div>
 
-  <div className="circle-word">
-    CREATE · ANALYZE · LEARN · CREATE · ANALYZE · LEARN ·
-  </div>
-</div>
+                <div className="board-chart">
 
-
-                  <div className="floating-chip chip-one">
-                    <BarChart3 size={17} />
-                    <span>Data</span>
+                  <div className="chart-heading">
+                    <BarChart3 size={18} />
+                    <span>DATA OVERVIEW</span>
                   </div>
 
-                  <div className="floating-chip chip-two">
-                    <BrainCircuit size={17} />
-                    <span>ML</span>
+                  <div className="chart-bars">
+                    {[42, 68, 52, 85, 62, 96, 73, 88].map((height, i) => (
+                      <div
+                        key={i}
+                        className="chart-bar"
+                        style={{ height: `${height}%` }}
+                      />
+                    ))}
                   </div>
 
-                  <div className="floating-chip chip-three">
-                    <Code2 size={17} />
-                    <span>Build</span>
+                  <div className="chart-labels">
+                    <span>JAN</span>
+                    <span>FEB</span>
+                    <span>MAR</span>
+                    <span>APR</span>
+                    <span>MAY</span>
+                    <span>JUN</span>
+                    <span>JUL</span>
+                    <span>AUG</span>
                   </div>
 
                 </div>
 
-                <div className="visual-bottom">
+                <div className="board-skills">
 
                   <div>
-                    <span>BASED IN</span>
-                    <b>Indonesia</b>
+                    <Database size={17} />
+                    <span>Data Analytics</span>
                   </div>
 
                   <div>
-                    <span>FOCUS</span>
-                    <b>Data Science</b>
+                    <BrainCircuit size={17} />
+                    <span>Machine Learning</span>
                   </div>
 
+                  <div>
+                    <Code2 size={17} />
+                    <span>Development</span>
+                  </div>
+
+                </div>
+
+                <div className="board-footer">
+                  <span>BASED IN INDONESIA</span>
+                  <span>FOCUS: DATA SCIENCE</span>
                 </div>
 
               </div>
@@ -337,6 +329,7 @@ function App() {
 
           </div>
         </section>
+
 
         {/* =========================
             ABOUT
