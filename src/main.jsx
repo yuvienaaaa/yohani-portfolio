@@ -1,275 +1,379 @@
 import React, { useState } from "react";
 import { createRoot } from "react-dom/client";
-import {
-  ArrowUpRight,
-  BarChart3,
-  BrainCircuit,
-  Code2,
-  Database,
-  ExternalLink,
-  Github,
-  GraduationCap,
-  Linkedin,
-  Mail,
-  Menu,
-  X,
-  ChevronDown,
-  Trophy,
-  Users,
-  Sparkles
-} from "lucide-react";
 import "./styles.css";
 
 const projects = [
   {
-    number: "01",
     title: "Food Recommendation System",
-    type: "Data Science · Final Thesis",
+    category: "Data Science · Final Thesis",
     description:
-      "A web-based daily food recommendation system that considers nutritional requirements and a daily food budget. The research explores a hybrid mechanism using knowledge-based filtering, MILP/PuLP optimization, and GRU.",
+      "A daily food recommendation system that considers nutritional requirements and daily food budget using a hybrid optimization and machine learning approach.",
     tags: ["Python", "MILP", "PuLP", "GRU", "Pandas"],
-    accent: "orange",
   },
   {
-    number: "02",
     title: "Machine Learning Projects",
-    type: "Machine Learning · Asah by Dicoding",
+    category: "Machine Learning · Asah by Dicoding",
     description:
-      "Hands-on machine learning work covering data processing, model training, evaluation, and practical case studies as part of the Asah Machine Learning Cohort.",
-    tags: ["Python", "Machine Learning", "Data Processing", "Evaluation"],
-    accent: "purple",
+      "Machine learning projects developed during the Asah by Dicoding program, covering data preparation, model development, evaluation, and experimentation.",
+    tags: ["Python", "Scikit-learn", "Google Colab"],
   },
   {
-    number: "03",
     title: "Data & Application Projects",
-    type: "Development · Academic Projects",
+    category: "Programming · Data",
     description:
-      "Academic and personal projects across data processing, application development, website creation, and UI/UX design, combining analytical thinking with practical implementation.",
-    tags: ["Python", "SQL", "JavaScript", "HTML/CSS", "Figma"],
-    accent: "blue",
+      "Various academic and personal projects involving data processing, programming, database management, and application development.",
+    tags: ["Python", "SQL", "Java", "JavaScript"],
   },
-];
-
-const skills = [
-  ["Python", "Programming"],
-  ["SQL", "Data"],
-  ["JavaScript", "Web"],
-  ["C++", "Programming"],
-  ["HTML / CSS", "Web"],
-  ["Java", "Programming"],
-  ["PHP", "Web"],
-  ["Excel", "Data"],
-  ["Figma", "Design"],
-  ["Canva", "Design"],
-  ["Google Colab", "Data"],
-  ["MATLAB", "Data"],
 ];
 
 const experiences = [
   {
-    date: "Aug 2025 — Dec 2025",
-    title: "Machine Learning Cohort",
+    year: "Aug 2025 — Dec 2025",
+    role: "Machine Learning Cohort",
     company: "Asah by Dicoding",
-    text: "Learned machine learning concepts from foundational principles to practical applications, including Python, data processing, model training, evaluation, and a capstone project.",
+    description:
+      "Developed machine learning skills through structured learning, hands-on projects, and practical data science workflows.",
   },
   {
-    date: "Mar 2023 — Jul 2025",
-    title: "Coding Teacher",
+    year: "Mar 2023 — Jul 2025",
+    role: "Coding Teacher",
     company: "Cube Apartments",
-    text: "Guided students through programming fundamentals, hands-on practice, coding exercises, project-based learning, and problem solving.",
-  },
-  {
-    date: "Jan 2025 — Dec 2025",
-    title: "Vice Chairman",
-    company: "Engineering Technopreneur Community",
-    text: "Supported organizational coordination, publication and documentation activities, and the implementation of organizational programs.",
-  },
-  {
-    date: "Jan 2024 — Dec 2024",
-    title: "Internal Public Relations",
-    company: "HMTI Udayana",
-    text: "Managed student information, published Information Technology content, and helped maintain organizational social media.",
+    description:
+      "Taught programming fundamentals and computational thinking through practical and interactive learning activities.",
   },
 ];
 
 const achievements = [
-  "1st Place — Mahasiswa Berprestasi in Information Technology, Faculty of Engineering, Udayana University (2024)",
-  "1st Place — Mercu Buana University Poster Competition (2024)",
-  "2nd Place — Youth Ideas Poster Competition, Lambung Mangkurat University",
+  {
+    rank: "01",
+    title: "Mahasiswa Berprestasi",
+    organization: "Faculty of Engineering, Udayana University",
+    year: "2024",
+  },
+  {
+    rank: "01",
+    title: "Poster Competition",
+    organization: "Mercu Buana University",
+    year: "2024",
+  },
+  {
+    rank: "02",
+    title: "Youth Ideas Poster Competition",
+    organization: "Lambung Mangkurat University",
+    year: "2024",
+  },
+];
+
+const skillGroups = [
+  {
+    title: "Programming",
+    skills: ["Python", "SQL", "Java", "JavaScript", "PHP", "C++"],
+  },
+  {
+    title: "Web & Development",
+    skills: ["HTML", "CSS", "VS Code", "Android Studio"],
+  },
+  {
+    title: "Data & Analytics",
+    skills: ["Excel", "Google Colab", "MATLAB", "SQLyog"],
+  },
+  {
+    title: "Design & Productivity",
+    skills: ["Figma", "Canva", "PowerPoint", "Word"],
+  },
 ];
 
 function App() {
-  const [open, setOpen] = useState(false);
   const [activeProject, setActiveProject] = useState(null);
 
-  const go = (id) => {
-    setOpen(false);
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  const scrollTo = (id) => {
+    document.getElementById(id)?.scrollIntoView({
+      behavior: "smooth",
+    });
   };
 
   return (
-    <div className="site">
-      <header className="nav">
-        <div className="nav-inner">
-          <button className="brand" onClick={() => go("home")} aria-label="Go home">
-            <span className="brand-mark">Y</span>
-            <span>Yohani.</span>
-          </button>
+    <div className="app">
+      <header className="navbar">
+        <button className="logo" onClick={() => scrollTo("home")}>
+          YY<span>.</span>
+        </button>
 
-          <nav className={open ? "nav-links open" : "nav-links"}>
-            <button onClick={() => go("about")}>About</button>
-            <button onClick={() => go("projects")}>Projects</button>
-            <button onClick={() => go("experience")}>Experience</button>
-            <button onClick={() => go("skills")}>Skills</button>
-            <button onClick={() => go("contact")} className="nav-cta">Let's talk <ArrowUpRight size={16}/></button>
-          </nav>
+        <nav>
+          <button onClick={() => scrollTo("about")}>About</button>
+          <button onClick={() => scrollTo("projects")}>Projects</button>
+          <button onClick={() => scrollTo("experience")}>Experience</button>
+          <button onClick={() => scrollTo("contact")}>Contact</button>
+        </nav>
 
-          <button className="menu-btn" onClick={() => setOpen(!open)} aria-label="Toggle menu">
-            {open ? <X /> : <Menu />}
-          </button>
-        </div>
+        <button className="nav-contact" onClick={() => scrollTo("contact")}>
+          Let&apos;s Connect
+        </button>
       </header>
 
       <main>
-        <section id="home" className="hero">
-          <div className="hero-grid">
-            <div className="hero-copy">
-              <div className="eyebrow"><span></span> INFORMATION TECHNOLOGY · DATA SCIENCE</div>
-              <h1>
-                Turning data into
-                <em> meaningful ideas.</em>
-              </h1>
-              <p className="hero-text">
-                Hi, I'm <strong>Yohani Yuviena Sianipar</strong> — an Information Technology student at Udayana University interested in Data Analytics, Data Science, and technology development.
-              </p>
-              <div className="hero-actions">
-                <button className="primary-btn" onClick={() => go("projects")}>View my work <ArrowUpRight size={18}/></button>
-                <button className="text-btn" onClick={() => go("about")}>More about me <ChevronDown size={17}/></button>
-              </div>
-              <div className="quick-stats">
-                <div><b>3.77</b><span>GPA / 4.00</span></div>
-                <div><b>2023</b><span>Udayana University</span></div>
-                <div><b>3+</b><span>Achievement Awards</span></div>
-              </div>
+        {/* HERO */}
+        <section id="home" className="hero section">
+          <div className="hero-content">
+            <p className="eyebrow">HELLO, I&apos;M YOHANI</p>
+
+            <h1>
+              Turning data into
+              <span> meaningful insights.</span>
+            </h1>
+
+            <p className="hero-description">
+              Information Technology student at Udayana University with an
+              interest in Data Science, Data Analytics, and technology
+              development.
+            </p>
+
+            <div className="hero-actions">
+              <button
+                className="button button-dark"
+                onClick={() => scrollTo("projects")}
+              >
+                View Projects
+                <span>↗</span>
+              </button>
+
+              <a
+                className="button button-light"
+                href="mailto:yuvienayohani22@gmail.com"
+              >
+                Contact Me
+              </a>
             </div>
 
-            <div className="hero-visual">
-              <div className="visual-card">
-                <div className="visual-top"><span>DATA / 01</span><span>01—26</span></div>
-                <div className="portrait-wrap">
-                  <img src="/Profile.jpeg" alt="Yohani Yuviena Sianipar" />
-                  <div className="floating-chip chip-one"><BarChart3 size={17}/><span>Data</span></div>
-                  <div className="floating-chip chip-two"><BrainCircuit size={17}/><span>ML</span></div>
-                  <div className="floating-chip chip-three"><Code2 size={17}/><span>Build</span></div>
-                </div>
-                <div className="visual-bottom">
-                  <div><span>BASED IN</span><b>Indonesia</b></div>
-                  <div><span>FOCUS</span><b>Data Science</b></div>
-                </div>
+            <div className="hero-meta">
+              <div>
+                <strong>3.77</strong>
+                <span>GPA / 4.00</span>
               </div>
-              <div className="circle-word">CREATE · ANALYZE · LEARN · CREATE · ANALYZE · LEARN · </div>
+              <div>
+                <strong>2023</strong>
+                <span>Started at Udayana</span>
+              </div>
+              <div>
+                <strong>Data</strong>
+                <span>Current Focus</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="hero-photo-wrap">
+            <div className="photo-frame">
+              <img src="/profile.svg" alt="Yohani Yuviena Sianipar" />
+            </div>
+
+            <div className="photo-caption">
+              <span>Based in Bali, Indonesia</span>
+              <span>Available for opportunities</span>
             </div>
           </div>
         </section>
 
-        <section id="about" className="section about">
-          <div className="section-label">01 / ABOUT</div>
+        {/* ABOUT */}
+        <section id="about" className="section about-section">
+          <div className="section-heading">
+            <p className="eyebrow">01 — ABOUT</p>
+            <h2>A little about me.</h2>
+          </div>
+
           <div className="about-grid">
-            <div>
-              <h2>Curious by nature,<br/><span>practical by approach.</span></h2>
+            <div className="about-text">
+              <p className="large-text">
+                I&apos;m an Information Technology student who enjoys working
+                with data and turning technical ideas into practical
+                solutions.
+              </p>
+
+              <p>
+                My current interests are focused on Data Science and Data
+                Analytics, especially data processing, machine learning,
+                recommendation systems, and analytical problem solving.
+              </p>
+
+              <p>
+                I also enjoy learning through projects, competitions, and
+                collaborative activities where technology can create something
+                useful.
+              </p>
             </div>
-            <div className="about-copy">
-              <p>
-                I enjoy exploring how technology and data can be turned into useful, understandable solutions. My academic journey has taken me through data processing, machine learning, application development, website creation, and UI/UX design.
-              </p>
-              <p>
-                Beyond technical work, I have experience teaching coding, coordinating teams, organizing events, and public speaking. I value clear communication, teamwork, and continuous learning.
-              </p>
-              <div className="about-links">
-                <a href="https://www.linkedin.com/in/yohani-yuviena/" target="_blank" rel="noreferrer">LinkedIn <ExternalLink size={15}/></a>
-                <a href="mailto:yuvienayohani22@gmail.com">Email <ExternalLink size={15}/></a>
+
+            <div className="info-card">
+              <div className="info-item">
+                <span>Education</span>
+                <strong>Information Technology</strong>
+                <small>Udayana University · 2023 — Present</small>
+              </div>
+
+              <div className="info-item">
+                <span>Academic Performance</span>
+                <strong>GPA 3.77 / 4.00</strong>
+              </div>
+
+              <div className="info-item">
+                <span>Focus</span>
+                <strong>Data Science & Analytics</strong>
+              </div>
+
+              <div className="info-item">
+                <span>Location</span>
+                <strong>Bali, Indonesia</strong>
               </div>
             </div>
           </div>
         </section>
 
-        <section id="projects" className="section projects">
-          <div className="section-head">
-            <div><div className="section-label">02 / SELECTED WORK</div><h2>Projects that I’m <span>building.</span></h2></div>
-            <p>A few areas where I combine data, technology, and problem solving.</p>
+        {/* PROJECTS */}
+        <section id="projects" className="section projects-section">
+          <div className="section-heading heading-row">
+            <div>
+              <p className="eyebrow">02 — SELECTED WORK</p>
+              <h2>Projects I&apos;ve worked on.</h2>
+            </div>
+
+            <span className="section-number">03 PROJECTS</span>
           </div>
 
-          <div className="project-list">
-            {projects.map((project) => (
-              <button key={project.number} className={`project-card ${project.accent}`} onClick={() => setActiveProject(project)}>
-                <div className="project-number">{project.number}</div>
-                <div className="project-info">
-                  <span>{project.type}</span>
+          <div className="projects-list">
+            {projects.map((project, index) => (
+              <article
+                className={`project-card ${
+                  index === 0 ? "featured-project" : ""
+                }`}
+                key={project.title}
+              >
+                <div className="project-number">0{index + 1}</div>
+
+                <div className="project-content">
+                  <p className="project-category">{project.category}</p>
                   <h3>{project.title}</h3>
                   <p>{project.description}</p>
-                  <div className="tag-row">{project.tags.map(t => <span key={t}>{t}</span>)}</div>
+
+                  <div className="tags">
+                    {project.tags.map((tag) => (
+                      <span key={tag}>{tag}</span>
+                    ))}
+                  </div>
                 </div>
-                <div className="project-arrow"><ArrowUpRight /></div>
-              </button>
+
+                <button
+                  className="project-arrow"
+                  onClick={() => setActiveProject(project)}
+                  aria-label={`View ${project.title}`}
+                >
+                  ↗
+                </button>
+              </article>
             ))}
           </div>
         </section>
 
-        <section id="experience" className="section experience">
-          <div className="section-label">03 / EXPERIENCE</div>
-          <div className="experience-grid">
-            <div><h2>Things I’ve<br/><span>learned by doing.</span></h2></div>
-            <div className="timeline">
-              {experiences.map((item) => (
-                <div className="timeline-item" key={item.title + item.company}>
-                  <div className="timeline-dot"></div>
-                  <div className="timeline-date">{item.date}</div>
-                  <h3>{item.title}</h3>
-                  <b>{item.company}</b>
-                  <p>{item.text}</p>
+        {/* EXPERIENCE */}
+        <section id="experience" className="section experience-section">
+          <div className="section-heading">
+            <p className="eyebrow">03 — EXPERIENCE</p>
+            <h2>Where I&apos;ve learned.</h2>
+          </div>
+
+          <div className="timeline">
+            {experiences.map((experience) => (
+              <article className="timeline-item" key={experience.role}>
+                <div className="timeline-year">{experience.year}</div>
+
+                <div className="timeline-line">
+                  <span></span>
                 </div>
-              ))}
-            </div>
+
+                <div className="timeline-content">
+                  <p>{experience.company}</p>
+                  <h3>{experience.role}</h3>
+                  <span>{experience.description}</span>
+                </div>
+              </article>
+            ))}
           </div>
         </section>
 
-        <section id="skills" className="section skills">
-          <div className="section-label">04 / SKILLS</div>
+        {/* ACHIEVEMENTS */}
+        <section className="section achievements-section">
+          <div className="section-heading">
+            <p className="eyebrow">04 — ACHIEVEMENTS</p>
+            <h2>Milestones along the way.</h2>
+          </div>
+
+          <div className="achievement-grid">
+            {achievements.map((achievement) => (
+              <article className="achievement-card" key={achievement.title}>
+                <span className="achievement-rank">{achievement.rank}</span>
+
+                <div>
+                  <p>{achievement.year}</p>
+                  <h3>{achievement.title}</h3>
+                  <span>{achievement.organization}</span>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* SKILLS */}
+        <section className="section skills-section">
+          <div className="section-heading">
+            <p className="eyebrow">05 — SKILLS</p>
+            <h2>Tools I work with.</h2>
+          </div>
+
           <div className="skills-grid">
-            <div><h2>Tools I use<br/><span>to make things work.</span></h2></div>
-            <div className="skill-cloud">
-              {skills.map(([name, type], i) => (
-                <div className="skill-pill" key={name}>
-                  <span className="skill-icon">{i % 3 === 0 ? <Database size={16}/> : i % 3 === 1 ? <Code2 size={16}/> : <Sparkles size={16}/>}</span>
-                  <span>{name}</span><small>{type}</small>
+            {skillGroups.map((group) => (
+              <div className="skill-group" key={group.title}>
+                <h3>{group.title}</h3>
+
+                <div className="skill-list">
+                  {group.skills.map((skill) => (
+                    <span key={skill}>{skill}</span>
+                  ))}
                 </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="section achievements">
-          <div className="achievement-box">
-            <div className="trophy"><Trophy size={30}/></div>
-            <div>
-              <div className="section-label">A LITTLE PROOF</div>
-              <h2>Achievements & leadership</h2>
-              <div className="achievement-list">
-                {achievements.map((a, i) => <div key={i}><span>0{i+1}</span><p>{a}</p></div>)}
               </div>
-            </div>
+            ))}
           </div>
         </section>
 
-        <section id="contact" className="contact">
+        {/* CONTACT */}
+        <section id="contact" className="contact-section">
           <div className="contact-inner">
-            <div className="section-label">05 / CONTACT</div>
-            <h2>Have a project,<br/><em>idea, or opportunity?</em></h2>
-            <p>I'm always open to learning, collaborating, and building something useful.</p>
-            <a className="primary-btn big" href="mailto:yuvienayohani22@gmail.com">Get in touch <ArrowUpRight size={20}/></a>
-            <div className="contact-socials">
-              <a href="mailto:yuvienayohani22@gmail.com"><Mail size={17}/> yuvienayohani22@gmail.com</a>
-              <a href="https://www.linkedin.com/in/yohani-yuviena/" target="_blank" rel="noreferrer"><Linkedin size={17}/> LinkedIn</a>
+            <p className="eyebrow">06 — CONTACT</p>
+
+            <h2>
+              Let&apos;s build something
+              <span> meaningful.</span>
+            </h2>
+
+            <p>
+              Whether it&apos;s a project, collaboration, or opportunity, feel
+              free to reach out.
+            </p>
+
+            <a
+              className="contact-email"
+              href="mailto:yuvienayohani22@gmail.com"
+            >
+              yuvienayohani22@gmail.com
+              <span>↗</span>
+            </a>
+
+            <div className="social-links">
+              <a
+                href="https://www.linkedin.com/in/yohani-yuviena/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                LinkedIn ↗
+              </a>
+
+              <a href="mailto:yuvienayohani22@gmail.com">Email ↗</a>
             </div>
           </div>
         </section>
@@ -277,18 +381,35 @@ function App() {
 
       <footer>
         <span>© 2026 Yohani Yuviena Sianipar</span>
-        <span>Built with curiosity & code.</span>
+        <span>Designed & built with React</span>
       </footer>
 
+      {/* PROJECT MODAL */}
       {activeProject && (
-        <div className="modal-backdrop" onClick={() => setActiveProject(null)}>
-          <div className="modal" onClick={(e) => e.stopPropagation()}>
-            <button className="modal-close" onClick={() => setActiveProject(null)}><X /></button>
-            <span>{activeProject.type}</span>
+        <div
+          className="modal-overlay"
+          onClick={() => setActiveProject(null)}
+        >
+          <div
+            className="modal"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <button
+              className="modal-close"
+              onClick={() => setActiveProject(null)}
+            >
+              ×
+            </button>
+
+            <p className="project-category">{activeProject.category}</p>
             <h2>{activeProject.title}</h2>
             <p>{activeProject.description}</p>
-            <div className="tag-row">{activeProject.tags.map(t => <span key={t}>{t}</span>)}</div>
-            <div className="modal-note">Project details can be connected here later — GitHub repository, demo, screenshots, or case study.</div>
+
+            <div className="tags">
+              {activeProject.tags.map((tag) => (
+                <span key={tag}>{tag}</span>
+              ))}
+            </div>
           </div>
         </div>
       )}
@@ -296,4 +417,8 @@ function App() {
   );
 }
 
-createRoot(document.getElementById("root")).render(<App />);
+createRoot(document.getElementById("root")).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+);
