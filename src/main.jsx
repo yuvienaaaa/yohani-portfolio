@@ -1,4 +1,3 @@
-```jsx
 import React, { useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -77,11 +76,7 @@ const experiences = [
     company: "Asah by Dicoding",
     text:
       "Learned machine learning concepts from foundational principles to practical applications, including Python, data processing, model training, evaluation, and a capstone project.",
-    images: [
-      "/experience/asah.png",
-      "/experience/asah-2.jpg",
-      "/experience/asah-3.jpg",
-    ],
+    images: ["/asah.png"],
   },
   {
     date: "Mar 2023 — Jul 2025",
@@ -89,10 +84,7 @@ const experiences = [
     company: "Cube Apartments",
     text:
       "Guided students through programming fundamentals, hands-on practice, coding exercises, project-based learning, and problem solving.",
-    images: [
-      "/experience/teacher-1.jpg",
-      "/experience/teacher-2.jpg",
-    ],
+    images: ["/teacher coding.png"],
   },
   {
     date: "Jan 2025 — Dec 2025",
@@ -100,10 +92,6 @@ const experiences = [
     company: "Engineering Technopreneur Community",
     text:
       "Supported organizational coordination, publication and documentation activities, and the implementation of organizational programs.",
-    images: [
-      "/experience/etc-1.jpg",
-      "/experience/etc-2.jpg",
-    ],
   },
   {
     date: "Jan 2024 — Dec 2024",
@@ -111,10 +99,6 @@ const experiences = [
     company: "HMTI Udayana",
     text:
       "Managed student information, published Information Technology content, and helped maintain organizational social media.",
-    images: [
-      "/experience/hmti-1.jpg",
-      "/experience/hmti-2.jpg",
-    ],
   },
 ];
 
@@ -768,4 +752,3 @@ function App() {
 createRoot(document.getElementById("root")).render(
   <App />
 );
-```
