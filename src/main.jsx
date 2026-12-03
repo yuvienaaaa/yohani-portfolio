@@ -157,64 +157,91 @@ function App() {
       <main>
 
         {/* HERO */}
-        <section id="home" className="hero">
-          <div className="hero-grid">
+  
+{/* HERO */}
+<section id="home" className="hero hero-simple">
 
-            <div className="hero-copy">
+  <div className="hero-container">
 
-              <div className="eyebrow">
-                <span></span>
-                INFORMATION TECHNOLOGY · DATA SCIENCE
-              </div>
+    <div className="hero-intro">
 
-              <h1>
-                Turning data into
-                <em> meaningful ideas.</em>
-              </h1>
+      <div className="eyebrow">
+        <span></span>
+        HELLO, WELCOME TO MY PORTFOLIO
+      </div>
 
-              <p className="hero-text">
-                Hi, I'm <strong>Yohani Yuviena Sianipar</strong> — an
-                Information Technology student at Udayana University
-                interested in Data Analytics, Data Science, and technology
-                development.
-              </p>
+      <p className="hero-greeting">
+        Hi, I'm
+      </p>
 
-              <div className="hero-actions">
-                <button
-                  className="primary-btn"
-                  onClick={() => go("projects")}
-                >
-                  View my work
-                  <ArrowUpRight size={18} />
-                </button>
+      <h1>
+        Yohani Yuviena
+        <br />
+        <span>Sianipar.</span>
+      </h1>
 
-                <button
-                  className="text-btn"
-                  onClick={() => go("about")}
-                >
-                  More about me
-                  <ChevronDown size={17} />
-                </button>
-              </div>
+      <div className="hero-role">
+        Information Technology Student
+        <span>·</span>
+        Udayana University
+      </div>
 
-              <div className="quick-stats">
-                <div>
-                  <b>3.77</b>
-                  <span>GPA / 4.00</span>
-                </div>
+      <p className="hero-text">
+        I’m passionate about exploring data, developing technology,
+        and creating meaningful solutions through Data Analytics,
+        Data Science, and Machine Learning.
+      </p>
 
-                <div>
-                  <b>2023</b>
-                  <span>Udayana University</span>
-                </div>
+      <div className="hero-actions">
 
-                <div>
-                  <b>3+</b>
-                  <span>Achievement Awards</span>
-                </div>
-              </div>
+        <button
+          className="primary-btn"
+          onClick={() => go("projects")}
+        >
+          Explore my projects
+          <ArrowUpRight size={18} />
+        </button>
 
-            </div>
+        <button
+          className="text-btn"
+          onClick={() => go("contact")}
+        >
+          Get in touch
+          <ArrowUpRight size={17} />
+        </button>
+
+      </div>
+
+    </div>
+
+    <div className="hero-stats">
+
+      <div className="hero-stat">
+        <b>3.77</b>
+        <span>GPA / 4.00</span>
+      </div>
+
+      <div className="hero-stat">
+        <b>2023</b>
+        <span>University Enrollment</span>
+      </div>
+
+      <div className="hero-stat">
+        <b>3+</b>
+        <span>Achievement Awards</span>
+      </div>
+
+    </div>
+
+    <div className="hero-bottom">
+      <span>BASED IN INDONESIA</span>
+      <span>SCROLL TO EXPLORE ↓</span>
+    </div>
+
+  </div>
+
+</section>
+
 
             {/* HERO VISUAL */}
 
