@@ -331,6 +331,7 @@ function App() {
         </section>
 
 
+        
         {/* =========================
             ABOUT
         ========================= */}
@@ -343,13 +344,31 @@ function App() {
 
           <div className="about-grid">
 
-            <div>
+            {/* LEFT: HEADING + PROFILE PHOTO */}
+
+            <div className="about-profile">
+
               <h2>
                 Curious by nature,
                 <br />
                 <span>practical by approach.</span>
               </h2>
+
+              <div className="about-photo-wrapper">
+                <img
+                  src="/Profile.jpeg"
+                  alt="Yohani Yuviena Sianipar"
+                  className="about-photo"
+                />
+
+                <span className="about-photo-caption">
+                  A LITTLE INTRODUCTION — YOHANI
+                </span>
+              </div>
+
             </div>
+
+            {/* RIGHT: DESCRIPTION */}
 
             <div className="about-copy">
 
@@ -389,6 +408,7 @@ function App() {
           </div>
 
         </section>
+
 
         {/* =========================
             PROJECTS
