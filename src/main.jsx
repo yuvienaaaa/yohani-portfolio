@@ -3,20 +3,21 @@ import React, { useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   ArrowUpRight,
-  BarChart3,
-  BrainCircuit,
-  Code2,
-  Database,
   ExternalLink,
   Linkedin,
   Mail,
   Menu,
   X,
-  ChevronDown,
   Trophy,
-  Sparkles
+  Database,
+  Code2,
+  Sparkles,
 } from "lucide-react";
 import "./styles.css";
+
+/* =========================
+   PROJECTS
+========================= */
 
 const projects = [
   {
@@ -34,7 +35,12 @@ const projects = [
     type: "Machine Learning · Asah by Dicoding",
     description:
       "Hands-on machine learning work covering data processing, model training, evaluation, and practical case studies as part of the Asah Machine Learning Cohort.",
-    tags: ["Python", "Machine Learning", "Data Processing", "Evaluation"],
+    tags: [
+      "Python",
+      "Machine Learning",
+      "Data Processing",
+      "Evaluation",
+    ],
     accent: "purple",
   },
   {
@@ -47,6 +53,10 @@ const projects = [
     accent: "blue",
   },
 ];
+
+/* =========================
+   SKILLS
+========================= */
 
 const skills = [
   ["Python", "Programming"],
@@ -62,6 +72,10 @@ const skills = [
   ["Google Colab", "Data"],
   ["MATLAB", "Data"],
 ];
+
+/* =========================
+   EXPERIENCE
+========================= */
 
 const experiences = [
   {
@@ -96,11 +110,19 @@ const experiences = [
   },
 ];
 
+/* =========================
+   ACHIEVEMENTS
+========================= */
+
 const achievements = [
   "1st Place — Mahasiswa Berprestasi in Information Technology, Faculty of Engineering, Udayana University (2024)",
   "1st Place — Mercu Buana University Poster Competition (2024)",
   "2nd Place — Youth Ideas Poster Competition, Lambung Mangkurat University",
 ];
+
+/* =========================
+   MAIN APP
+========================= */
 
 function App() {
   const [open, setOpen] = useState(false);
@@ -108,6 +130,7 @@ function App() {
 
   const go = (id) => {
     setOpen(false);
+
     document.getElementById(id)?.scrollIntoView({
       behavior: "smooth",
     });
@@ -116,7 +139,10 @@ function App() {
   return (
     <div className="site">
 
-      {/* NAVIGATION */}
+      {/* =========================
+          NAVIGATION
+      ========================= */}
+
       <header className="nav">
         <div className="nav-inner">
 
@@ -130,10 +156,22 @@ function App() {
           </button>
 
           <nav className={open ? "nav-links open" : "nav-links"}>
-            <button onClick={() => go("about")}>About</button>
-            <button onClick={() => go("projects")}>Projects</button>
-            <button onClick={() => go("experience")}>Experience</button>
-            <button onClick={() => go("skills")}>Skills</button>
+
+            <button onClick={() => go("about")}>
+              About
+            </button>
+
+            <button onClick={() => go("projects")}>
+              Projects
+            </button>
+
+            <button onClick={() => go("experience")}>
+              Experience
+            </button>
+
+            <button onClick={() => go("skills")}>
+              Skills
+            </button>
 
             <button
               onClick={() => go("contact")}
@@ -141,6 +179,7 @@ function App() {
             >
               Let's talk <ArrowUpRight size={16} />
             </button>
+
           </nav>
 
           <button
@@ -156,178 +195,107 @@ function App() {
 
       <main>
 
-        {/* HERO */}
-  
-{/* HERO */}
-<section id="home" className="hero hero-simple">
+        {/* =========================
+            HERO
+        ========================= */}
 
-  <div className="hero-container">
-
-    <div className="hero-intro">
-
-      <div className="eyebrow">
-        <span></span>
-        HELLO, WELCOME TO MY PORTFOLIO
-      </div>
-
-      <p className="hero-greeting">
-        Hi, I'm
-      </p>
-
-      <h1>
-        Yohani Yuviena
-        <br />
-        <span>Sianipar.</span>
-      </h1>
-
-      <div className="hero-role">
-        Information Technology Student
-        <span>·</span>
-        Udayana University
-      </div>
-
-      <p className="hero-text">
-        I’m passionate about exploring data, developing technology,
-        and creating meaningful solutions through Data Analytics,
-        Data Science, and Machine Learning.
-      </p>
-
-      <div className="hero-actions">
-
-        <button
-          className="primary-btn"
-          onClick={() => go("projects")}
+        <section
+          id="home"
+          className="hero hero-simple"
         >
-          Explore my projects
-          <ArrowUpRight size={18} />
-        </button>
 
-        <button
-          className="text-btn"
-          onClick={() => go("contact")}
-        >
-          Get in touch
-          <ArrowUpRight size={17} />
-        </button>
+          <div className="hero-container">
 
-      </div>
+            <div className="hero-intro">
 
-    </div>
-
-    <div className="hero-stats">
-
-      <div className="hero-stat">
-        <b>3.77</b>
-        <span>GPA / 4.00</span>
-      </div>
-
-      <div className="hero-stat">
-        <b>2023</b>
-        <span>University Enrollment</span>
-      </div>
-
-      <div className="hero-stat">
-        <b>3+</b>
-        <span>Achievement Awards</span>
-      </div>
-
-    </div>
-
-    <div className="hero-bottom">
-      <span>BASED IN INDONESIA</span>
-      <span>SCROLL TO EXPLORE ↓</span>
-    </div>
-
-  </div>
-
-</section>
-
-
-            {/* HERO VISUAL */}
-
-            <div className="hero-visual">
-
-              <div className="data-board">
-
-                <div className="board-header">
-                  <span>DATA ANALYTICS / 01</span>
-                  <span>MY WORKSPACE</span>
-                </div>
-
-                <div className="board-title">
-                  <span>EXPLORING DATA</span>
-                  <h3>
-                    Turning numbers
-                    <br />
-                    into insights.
-                  </h3>
-                </div>
-
-                <div className="board-chart">
-
-                  <div className="chart-heading">
-                    <BarChart3 size={18} />
-                    <span>DATA OVERVIEW</span>
-                  </div>
-
-                  <div className="chart-bars">
-                    {[42, 68, 52, 85, 62, 96, 73, 88].map((height, i) => (
-                      <div
-                        key={i}
-                        className="chart-bar"
-                        style={{ height: `${height}%` }}
-                      />
-                    ))}
-                  </div>
-
-                  <div className="chart-labels">
-                    <span>JAN</span>
-                    <span>FEB</span>
-                    <span>MAR</span>
-                    <span>APR</span>
-                    <span>MAY</span>
-                    <span>JUN</span>
-                    <span>JUL</span>
-                    <span>AUG</span>
-                  </div>
-
-                </div>
-
-                <div className="board-skills">
-                  <div>
-                    <Database size={17} />
-                    <span>Data Analytics</span>
-                  </div>
-
-                  <div>
-                    <BrainCircuit size={17} />
-                    <span>Machine Learning</span>
-                  </div>
-
-                  <div>
-                    <Code2 size={17} />
-                    <span>Development</span>
-                  </div>
-                </div>
-
-                <div className="board-footer">
-                  <span>BASED IN INDONESIA</span>
-                  <span>FOCUS: DATA SCIENCE</span>
-                </div>
-
+              <div className="eyebrow">
+                <span></span>
+                HELLO, WELCOME TO MY PORTFOLIO
               </div>
 
-              <div className="circle-word">
-                CREATE · ANALYZE · LEARN · CREATE · ANALYZE · LEARN ·
+              <p className="hero-greeting">
+                Hi, I'm
+              </p>
+
+              <h1>
+                Yohani Yuviena
+                <br />
+                <span>Sianipar.</span>
+              </h1>
+
+              <div className="hero-role">
+                Information Technology Student
+                <span>·</span>
+                Udayana University
+              </div>
+
+              <p className="hero-text">
+                I'm passionate about exploring data, developing
+                technology, and creating meaningful solutions
+                through Data Analytics, Data Science, and
+                Machine Learning.
+              </p>
+
+              <div className="hero-actions">
+
+                <button
+                  className="primary-btn"
+                  onClick={() => go("projects")}
+                >
+                  Explore my projects
+                  <ArrowUpRight size={18} />
+                </button>
+
+                <button
+                  className="text-btn"
+                  onClick={() => go("contact")}
+                >
+                  Get in touch
+                  <ArrowUpRight size={17} />
+                </button>
+
               </div>
 
             </div>
 
+            {/* HERO STATISTICS */}
+
+            <div className="hero-stats">
+
+              <div className="hero-stat">
+                <b>3.77</b>
+                <span>GPA / 4.00</span>
+              </div>
+
+              <div className="hero-stat">
+                <b>2023</b>
+                <span>Udayana University</span>
+              </div>
+
+              <div className="hero-stat">
+                <b>3+</b>
+                <span>Achievement Awards</span>
+              </div>
+
+            </div>
+
+            <div className="hero-bottom">
+              <span>BASED IN INDONESIA</span>
+              <span>SCROLL TO EXPLORE ↓</span>
+            </div>
+
           </div>
+
         </section>
 
-        {/* ABOUT */}
-        <section id="about" className="section about">
+        {/* =========================
+            ABOUT
+        ========================= */}
+
+        <section
+          id="about"
+          className="section about"
+        >
 
           <div className="section-label">
             01 / ABOUT
@@ -335,7 +303,7 @@ function App() {
 
           <div className="about-grid">
 
-            {/* PROFILE PHOTO + HEADING */}
+            {/* PROFILE PHOTO */}
 
             <div className="about-profile">
 
@@ -346,6 +314,7 @@ function App() {
               </h2>
 
               <div className="about-photo-wrapper">
+
                 <img
                   src="/Profile.jpeg"
                   alt="Yohani Yuviena Sianipar"
@@ -355,6 +324,7 @@ function App() {
                 <span className="about-photo-caption">
                   A LITTLE INTRODUCTION — YOHANI
                 </span>
+
               </div>
 
             </div>
@@ -364,19 +334,22 @@ function App() {
             <div className="about-copy">
 
               <p>
-                I enjoy exploring how technology and data can be turned
-                into useful, understandable solutions. My academic journey
-                has taken me through data processing, machine learning,
-                application development, website creation, and UI/UX design.
+                I enjoy exploring how technology and data can be
+                turned into useful, understandable solutions.
+                My academic journey has taken me through data
+                processing, machine learning, application
+                development, website creation, and UI/UX design.
               </p>
 
               <p>
-                Beyond technical work, I have experience teaching coding,
-                coordinating teams, organizing events, and public speaking.
-                I value clear communication, teamwork, and continuous learning.
+                Beyond technical work, I have experience teaching
+                coding, coordinating teams, organizing events,
+                and public speaking. I value clear communication,
+                teamwork, and continuous learning.
               </p>
 
               <div className="about-links">
+
                 <a
                   href="https://www.linkedin.com/in/yohani-yuviena/"
                   target="_blank"
@@ -390,68 +363,100 @@ function App() {
                   Email
                   <ExternalLink size={15} />
                 </a>
+
               </div>
 
             </div>
 
           </div>
+
         </section>
 
-        {/* PROJECTS */}
-        <section id="projects" className="section projects">
+        {/* =========================
+            PROJECTS
+        ========================= */}
+
+        <section
+          id="projects"
+          className="section projects"
+        >
 
           <div className="section-head">
+
             <div>
+
               <div className="section-label">
                 02 / SELECTED WORK
               </div>
 
               <h2>
-                Projects that I’m
+                Projects that I'm
                 <span> building.</span>
               </h2>
+
             </div>
 
             <p>
-              A few areas where I combine data, technology, and problem solving.
+              A few areas where I combine data, technology,
+              and problem solving.
             </p>
+
           </div>
 
           <div className="project-list">
 
             {projects.map((project) => (
+
               <button
                 key={project.number}
                 className={`project-card ${project.accent}`}
                 onClick={() => setActiveProject(project)}
               >
+
                 <div className="project-number">
                   {project.number}
                 </div>
 
                 <div className="project-info">
+
                   <span>{project.type}</span>
+
                   <h3>{project.title}</h3>
+
                   <p>{project.description}</p>
 
                   <div className="tag-row">
+
                     {project.tags.map((tag) => (
-                      <span key={tag}>{tag}</span>
+                      <span key={tag}>
+                        {tag}
+                      </span>
                     ))}
+
                   </div>
+
                 </div>
 
                 <div className="project-arrow">
                   <ArrowUpRight />
                 </div>
+
               </button>
+
             ))}
 
           </div>
+
         </section>
 
-        {/* EXPERIENCE */}
-        <section id="experience" className="section experience">
+        {/* =========================
+            EXPERIENCE
+        ========================= */}
+
+        <section
+          id="experience"
+          className="section experience"
+        >
 
           <div className="section-label">
             03 / EXPERIENCE
@@ -461,7 +466,7 @@ function App() {
 
             <div>
               <h2>
-                Things I’ve
+                Things I've
                 <br />
                 <span>learned by doing.</span>
               </h2>
@@ -470,41 +475,68 @@ function App() {
             <div className="timeline">
 
               {experiences.map((item) => (
+
                 <div
                   className="timeline-item"
                   key={item.title + item.company}
                 >
+
                   <div className="timeline-dot"></div>
 
                   <div className="timeline-date">
                     {item.date}
                   </div>
 
-                  <h3>{item.title}</h3>
-                  <b>{item.company}</b>
-                  <p>{item.text}</p>
+                  <h3>
+                    {item.title}
+                  </h3>
+
+                  <b>
+                    {item.company}
+                  </b>
+
+                  <p>
+                    {item.text}
+                  </p>
+
+                  {/* EXPERIENCE DOCUMENTATION */}
 
                   {item.images && item.images.length > 0 && (
+
                     <div className="experience-gallery">
+
                       {item.images.map((image, index) => (
+
                         <img
                           key={image}
                           src={image}
                           alt={`${item.title} documentation ${index + 1}`}
                         />
+
                       ))}
+
                     </div>
+
                   )}
 
                 </div>
+
               ))}
 
             </div>
+
           </div>
+
         </section>
 
-        {/* SKILLS */}
-        <section id="skills" className="section skills">
+        {/* =========================
+            SKILLS
+        ========================= */}
+
+        <section
+          id="skills"
+          className="section skills"
+        >
 
           <div className="section-label">
             04 / SKILLS
@@ -523,9 +555,14 @@ function App() {
             <div className="skill-cloud">
 
               {skills.map(([name, type], i) => (
-                <div className="skill-pill" key={name}>
+
+                <div
+                  className="skill-pill"
+                  key={name}
+                >
 
                   <span className="skill-icon">
+
                     {i % 3 === 0 ? (
                       <Database size={16} />
                     ) : i % 3 === 1 ? (
@@ -533,19 +570,31 @@ function App() {
                     ) : (
                       <Sparkles size={16} />
                     )}
+
                   </span>
 
-                  <span>{name}</span>
-                  <small>{type}</small>
+                  <span>
+                    {name}
+                  </span>
+
+                  <small>
+                    {type}
+                  </small>
 
                 </div>
+
               ))}
 
             </div>
+
           </div>
+
         </section>
 
-        {/* ACHIEVEMENTS */}
+        {/* =========================
+            ACHIEVEMENTS
+        ========================= */}
+
         <section className="section achievements">
 
           <div className="achievement-box">
@@ -555,27 +604,49 @@ function App() {
             </div>
 
             <div>
+
               <div className="section-label">
                 A LITTLE PROOF
               </div>
 
-              <h2>Achievements & leadership</h2>
+              <h2>
+                Achievements & leadership
+              </h2>
 
               <div className="achievement-list">
+
                 {achievements.map((achievement, i) => (
+
                   <div key={i}>
-                    <span>0{i + 1}</span>
-                    <p>{achievement}</p>
+
+                    <span>
+                      0{i + 1}
+                    </span>
+
+                    <p>
+                      {achievement}
+                    </p>
+
                   </div>
+
                 ))}
+
               </div>
+
             </div>
 
           </div>
+
         </section>
 
-        {/* CONTACT */}
-        <section id="contact" className="contact">
+        {/* =========================
+            CONTACT
+        ========================= */}
+
+        <section
+          id="contact"
+          className="contact"
+        >
 
           <div className="contact-inner">
 
@@ -590,8 +661,8 @@ function App() {
             </h2>
 
             <p>
-              I'm always open to learning, collaborating, and building
-              something useful.
+              I'm always open to learning, collaborating,
+              and building something useful.
             </p>
 
             <a
@@ -603,6 +674,7 @@ function App() {
             </a>
 
             <div className="contact-socials">
+
               <a href="mailto:yuvienayohani22@gmail.com">
                 <Mail size={17} />
                 yuvienayohani22@gmail.com
@@ -616,57 +688,95 @@ function App() {
                 <Linkedin size={17} />
                 LinkedIn
               </a>
+
             </div>
 
           </div>
+
         </section>
 
       </main>
 
-      {/* FOOTER */}
+      {/* =========================
+          FOOTER
+      ========================= */}
+
       <footer>
-        <span>© 2026 Yohani Yuviena Sianipar</span>
-        <span>Built with curiosity & code.</span>
+
+        <span>
+          © 2026 Yohani Yuviena Sianipar
+        </span>
+
+        <span>
+          Built with curiosity & code.
+        </span>
+
       </footer>
 
-      {/* PROJECT MODAL */}
+      {/* =========================
+          PROJECT MODAL
+      ========================= */}
+
       {activeProject && (
+
         <div
           className="modal-backdrop"
           onClick={() => setActiveProject(null)}
         >
+
           <div
             className="modal"
             onClick={(e) => e.stopPropagation()}
           >
+
             <button
               className="modal-close"
               onClick={() => setActiveProject(null)}
+              aria-label="Close project details"
             >
               <X />
             </button>
 
-            <span>{activeProject.type}</span>
-            <h2>{activeProject.title}</h2>
-            <p>{activeProject.description}</p>
+            <span>
+              {activeProject.type}
+            </span>
+
+            <h2>
+              {activeProject.title}
+            </h2>
+
+            <p>
+              {activeProject.description}
+            </p>
 
             <div className="tag-row">
+
               {activeProject.tags.map((tag) => (
-                <span key={tag}>{tag}</span>
+                <span key={tag}>
+                  {tag}
+                </span>
               ))}
+
             </div>
 
             <div className="modal-note">
-              Project details can be connected here later — GitHub
-              repository, demo, screenshots, or case study.
+              Project details can be connected here later —
+              GitHub repository, demo, screenshots, or case study.
             </div>
+
           </div>
+
         </div>
+
       )}
 
     </div>
   );
 }
+
+/* =========================
+   RENDER
+========================= */
 
 createRoot(document.getElementById("root")).render(
   <App />
