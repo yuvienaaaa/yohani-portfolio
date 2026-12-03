@@ -163,7 +163,7 @@ function App() {
 
           <div className="hero-photo-wrap">
             <div className="photo-frame">
-              <img src="/profile.svg" alt="Yohani Yuviena Sianipar" />
+              <img src="/Profile.jpeg" alt="Yohani Yuviena Sianipar" />
             </div>
 
             <div className="photo-caption">
