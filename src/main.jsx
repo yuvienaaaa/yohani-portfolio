@@ -157,7 +157,7 @@ function App() {
               <div className="visual-card">
                 <div className="visual-top"><span>DATA / 01</span><span>01—26</span></div>
                 <div className="portrait-wrap">
-                  <img src="/profile.svg" alt="Yohani Yuviena Sianipar" />
+                  <img src="/Profile.jpeg" alt="Yohani Yuviena Sianipar" />
                   <div className="floating-chip chip-one"><BarChart3 size={17}/><span>Data</span></div>
                   <div className="floating-chip chip-two"><BrainCircuit size={17}/><span>ML</span></div>
                   <div className="floating-chip chip-three"><Code2 size={17}/><span>Build</span></div>
