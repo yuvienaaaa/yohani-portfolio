@@ -78,7 +78,7 @@ const experiences = [
     text:
       "Learned machine learning concepts from foundational principles to practical applications, including Python, data processing, model training, evaluation, and a capstone project.",
     images: [
-      "/experience/asah-1.jpg",
+      "/experience/asah.png",
       "/experience/asah-2.jpg",
       "/experience/asah-3.jpg",
     ],
