@@ -963,3 +963,120 @@ footer {
     font-size: 32px;
   }
 }
+
+
+.data-board {
+  width: min(430px, 90%);
+  background: #20201e;
+  color: white;
+  padding: 24px;
+  transform: rotate(3deg);
+  box-shadow: 22px 26px 0 #e5e3dc;
+}
+
+.board-header,
+.board-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font: 10px "DM Mono", monospace;
+  color: #aaa9a2;
+  letter-spacing: .08em;
+}
+
+.board-title {
+  padding: 48px 0 30px;
+}
+
+.board-title span {
+  color: #ff8b65;
+  font: 10px "DM Mono", monospace;
+  letter-spacing: .12em;
+}
+
+.board-title h3 {
+  font: 600 36px/1.1 "Space Grotesk";
+  margin: 12px 0 0;
+}
+
+.board-chart {
+  background: #30302d;
+  padding: 18px;
+}
+
+.chart-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font: 10px "DM Mono", monospace;
+  color: #d0cec7;
+}
+
+.chart-heading svg {
+  color: #ff8b65;
+}
+
+.chart-bars {
+  height: 130px;
+  display: flex;
+  align-items: end;
+  gap: 10px;
+  margin-top: 20px;
+  border-bottom: 1px solid #55544f;
+}
+
+.chart-bar {
+  flex: 1;
+  min-height: 10px;
+  background: #ff6938;
+  border-radius: 3px 3px 0 0;
+}
+
+.chart-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 9px;
+  color: #999790;
+  font: 8px "DM Mono", monospace;
+}
+
+.board-skills {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 22px 0;
+}
+
+.board-skills div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #d8d6d0;
+  font-size: 11px;
+}
+
+.board-skills svg {
+  color: #ff8b65;
+  flex-shrink: 0;
+}
+
+.board-footer {
+  border-top: 1px solid #45443f;
+  padding-top: 15px;
+  font-size: 9px;
+}
+
+@media (max-width: 520px) {
+  .data-board {
+    width: 85%;
+    padding: 18px;
+  }
+
+  .board-title h3 {
+    font-size: 30px;
+  }
+
+  .board-skills {
+    grid-template-columns: 1fr;
+  }
+}
