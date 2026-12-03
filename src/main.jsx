@@ -92,7 +92,7 @@ const experiences = [
     company: "Cube Apartments",
     text:
       "Guided students through programming fundamentals, hands-on practice, coding exercises, project-based learning, and problem solving.",
-    images: ["/teacher coding.png"],
+    images: ["/teacher%20coding.png"],
   },
   {
     date: "Jan 2025 — Dec 2025",
@@ -107,6 +107,33 @@ const experiences = [
     company: "HMTI Udayana",
     text:
       "Managed student information, published Information Technology content, and helped maintain organizational social media.",
+  },
+];
+
+/* =========================
+   HERO PHOTOS
+========================= */
+
+const heroPhotos = [
+  {
+    src: "/asah.png",
+    alt: "Asah by Dicoding experience",
+    label: "Machine Learning",
+  },
+  {
+    src: "/teacher%20coding.png",
+    alt: "Coding teacher experience",
+    label: "Teaching",
+  },
+  {
+    src: "/asah.jpeg",
+    alt: "Asah program documentation",
+    label: "Learning Journey",
+  },
+  {
+    src: "/teacher%20coding2.png",
+    alt: "Coding teaching documentation",
+    label: "Sharing Knowledge",
   },
 ];
 
@@ -139,9 +166,7 @@ function App() {
   return (
     <div className="site">
 
-      {/* =========================
-          NAVIGATION
-      ========================= */}
+      {/* NAVIGATION */}
 
       <header className="nav">
         <div className="nav-inner">
@@ -199,60 +224,100 @@ function App() {
             HERO
         ========================= */}
 
-        <section
-          id="home"
-          className="hero hero-simple"
-        >
+        <section id="home" className="hero hero-simple">
 
           <div className="hero-container">
 
-            <div className="hero-intro">
+            {/* HERO CONTENT: TEXT + PHOTO GRID */}
 
-              <div className="eyebrow">
-                <span></span>
-                HELLO, WELCOME TO MY PORTFOLIO
+            <div className="hero-content-grid">
+
+              {/* LEFT: INTRODUCTION */}
+
+              <div className="hero-intro">
+
+                <div className="eyebrow">
+                  <span></span>
+                  HELLO, WELCOME TO MY PORTFOLIO
+                </div>
+
+                <p className="hero-greeting">
+                  Hi, I'm
+                </p>
+
+                <h1>
+                  Yohani Yuviena
+                  <br />
+                  <span>Sianipar.</span>
+                </h1>
+
+                <div className="hero-role">
+                  Information Technology Student
+                  <span>·</span>
+                  Udayana University
+                </div>
+
+                <p className="hero-text">
+                  I'm passionate about exploring data, developing
+                  technology, and creating meaningful solutions
+                  through Data Analytics, Data Science, and
+                  Machine Learning.
+                </p>
+
+                <div className="hero-actions">
+
+                  <button
+                    className="primary-btn"
+                    onClick={() => go("projects")}
+                  >
+                    Explore my projects
+                    <ArrowUpRight size={18} />
+                  </button>
+
+                  <button
+                    className="text-btn"
+                    onClick={() => go("contact")}
+                  >
+                    Get in touch
+                    <ArrowUpRight size={17} />
+                  </button>
+
+                </div>
+
               </div>
 
-              <p className="hero-greeting">
-                Hi, I'm
-              </p>
+              {/* RIGHT: FOUR PHOTO GRID */}
 
-              <h1>
-                Yohani Yuviena
-                <br />
-                <span>Sianipar.</span>
-              </h1>
+              <div className="hero-gallery">
 
-              <div className="hero-role">
-                Information Technology Student
-                <span>·</span>
-                Udayana University
-              </div>
+                <div className="hero-gallery-grid">
 
-              <p className="hero-text">
-                I'm passionate about exploring data, developing
-                technology, and creating meaningful solutions
-                through Data Analytics, Data Science, and
-                Machine Learning.
-              </p>
+                  {heroPhotos.map((photo, index) => (
 
-              <div className="hero-actions">
+                    <div
+                      className={`hero-gallery-item photo-${index + 1}`}
+                      key={photo.src}
+                    >
 
-                <button
-                  className="primary-btn"
-                  onClick={() => go("projects")}
-                >
-                  Explore my projects
-                  <ArrowUpRight size={18} />
-                </button>
+                      <img
+                        src={photo.src}
+                        alt={photo.alt}
+                      />
 
-                <button
-                  className="text-btn"
-                  onClick={() => go("contact")}
-                >
-                  Get in touch
-                  <ArrowUpRight size={17} />
-                </button>
+                      <span className="hero-photo-label">
+                        {photo.label}
+                      </span>
+
+                    </div>
+
+                  ))}
+
+                </div>
+
+                <div className="hero-gallery-caption">
+                  <span>MY JOURNEY</span>
+                  <span>LEARNING · CREATING · GROWING</span>
+                </div>
 
               </div>
 
@@ -292,18 +357,13 @@ function App() {
             ABOUT
         ========================= */}
 
-        <section
-          id="about"
-          className="section about"
-        >
+        <section id="about" className="section about">
 
           <div className="section-label">
             01 / ABOUT
           </div>
 
           <div className="about-grid">
-
-            {/* PROFILE PHOTO */}
 
             <div className="about-profile">
 
@@ -328,8 +388,6 @@ function App() {
               </div>
 
             </div>
-
-            {/* ABOUT DESCRIPTION */}
 
             <div className="about-copy">
 
@@ -376,10 +434,7 @@ function App() {
             PROJECTS
         ========================= */}
 
-        <section
-          id="projects"
-          className="section projects"
-        >
+        <section id="projects" className="section projects">
 
           <div className="section-head">
 
@@ -453,10 +508,7 @@ function App() {
             EXPERIENCE
         ========================= */}
 
-        <section
-          id="experience"
-          className="section experience"
-        >
+        <section id="experience" className="section experience">
 
           <div className="section-label">
             03 / EXPERIENCE
@@ -487,19 +539,11 @@ function App() {
                     {item.date}
                   </div>
 
-                  <h3>
-                    {item.title}
-                  </h3>
+                  <h3>{item.title}</h3>
 
-                  <b>
-                    {item.company}
-                  </b>
+                  <b>{item.company}</b>
 
-                  <p>
-                    {item.text}
-                  </p>
-
-                  {/* EXPERIENCE DOCUMENTATION */}
+                  <p>{item.text}</p>
 
                   {item.images && item.images.length > 0 && (
 
@@ -533,10 +577,7 @@ function App() {
             SKILLS
         ========================= */}
 
-        <section
-          id="skills"
-          className="section skills"
-        >
+        <section id="skills" className="section skills">
 
           <div className="section-label">
             04 / SKILLS
@@ -556,10 +597,7 @@ function App() {
 
               {skills.map(([name, type], i) => (
 
-                <div
-                  className="skill-pill"
-                  key={name}
-                >
+                <div className="skill-pill" key={name}>
 
                   <span className="skill-icon">
 
@@ -573,13 +611,9 @@ function App() {
 
                   </span>
 
-                  <span>
-                    {name}
-                  </span>
+                  <span>{name}</span>
 
-                  <small>
-                    {type}
-                  </small>
+                  <small>{type}</small>
 
                 </div>
 
@@ -619,13 +653,9 @@ function App() {
 
                   <div key={i}>
 
-                    <span>
-                      0{i + 1}
-                    </span>
+                    <span>0{i + 1}</span>
 
-                    <p>
-                      {achievement}
-                    </p>
+                    <p>{achievement}</p>
 
                   </div>
 
@@ -643,10 +673,7 @@ function App() {
             CONTACT
         ========================= */}
 
-        <section
-          id="contact"
-          className="contact"
-        >
+        <section id="contact" className="contact">
 
           <div className="contact-inner">
 
@@ -697,9 +724,7 @@ function App() {
 
       </main>
 
-      {/* =========================
-          FOOTER
-      ========================= */}
+      {/* FOOTER */}
 
       <footer>
 
@@ -713,9 +738,7 @@ function App() {
 
       </footer>
 
-      {/* =========================
-          PROJECT MODAL
-      ========================= */}
+      {/* PROJECT MODAL */}
 
       {activeProject && (
 
@@ -737,24 +760,16 @@ function App() {
               <X />
             </button>
 
-            <span>
-              {activeProject.type}
-            </span>
+            <span>{activeProject.type}</span>
 
-            <h2>
-              {activeProject.title}
-            </h2>
+            <h2>{activeProject.title}</h2>
 
-            <p>
-              {activeProject.description}
-            </p>
+            <p>{activeProject.description}</p>
 
             <div className="tag-row">
 
               {activeProject.tags.map((tag) => (
-                <span key={tag}>
-                  {tag}
-                </span>
+                <span key={tag}>{tag}</span>
               ))}
 
             </div>
