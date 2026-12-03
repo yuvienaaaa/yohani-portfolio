@@ -1112,3 +1112,133 @@ footer {
     font-size: 30px;
   }
 }
+
+
+/* =========================
+   HERO CONTENT + PHOTO GRID
+========================= */
+
+.hero-content-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 55px;
+  width: 100%;
+}
+
+.hero-intro {
+  min-width: 0;
+}
+
+.hero-gallery {
+  width: 100%;
+  max-width: 520px;
+  justify-self: end;
+}
+
+.hero-gallery-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 190px 190px;
+  gap: 13px;
+}
+
+.hero-gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 13px;
+  background: #e9e8e4;
+}
+
+.hero-gallery-item img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.hero-gallery-item:hover img {
+  transform: scale(1.06);
+}
+
+.hero-photo-label {
+  position: absolute;
+  left: 11px;
+  bottom: 11px;
+  padding: 7px 10px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #222;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.hero-gallery-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+  color: #777;
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+}
+
+/* HERO STATISTICS */
+
+.hero-stats {
+  margin-top: 65px;
+}
+
+/* TABLET */
+
+@media (max-width: 850px) {
+  .hero-content-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .hero-gallery {
+    max-width: 100%;
+    justify-self: stretch;
+  }
+
+  .hero-gallery-grid {
+    grid-template-rows: 180px 180px;
+  }
+
+  .hero-stats {
+    margin-top: 45px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 520px) {
+  .hero-content-grid {
+    gap: 32px;
+  }
+
+  .hero-gallery-grid {
+    grid-template-rows: 135px 135px;
+    gap: 9px;
+  }
+
+  .hero-gallery-item {
+    border-radius: 9px;
+  }
+
+  .hero-photo-label {
+    left: 7px;
+    bottom: 7px;
+    padding: 5px 7px;
+    font-size: 8px;
+  }
+
+  .hero-gallery-caption {
+    font-size: 8px;
+    flex-wrap: wrap;
+  }
+}
